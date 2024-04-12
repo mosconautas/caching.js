@@ -17,7 +17,7 @@ jobs:
           node-version: 20
           registry-url: https://npm.pkg.github.com/
           scope: ${{ github.repository_owner }}
-      - run: npm ci
+      - run: npm install
         env:
           NODE_AUTH_TOKEN: ${{secrets.PAT}}
       - run: npm test
@@ -48,7 +48,7 @@ jobs:
         run: npm version ${{ github.event.release.tag_name }} --allow-same-version --no-git-tag-version
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
         env:
           NODE_AUTH_TOKEN: ${{secrets.PAT}}
 
