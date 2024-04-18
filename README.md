@@ -1,4 +1,4 @@
-# Plugin de plugin (in progress)
+# Plugin de plugin (in alpha)
 
 ## Instalação
 
