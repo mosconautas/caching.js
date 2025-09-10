@@ -1,5 +1,6 @@
 import type { RedisClientType } from "redis";
 import type { ICaching } from "../caching";
+import { ItemStat } from "../facade";
 import { CachingBase } from "./caching.base";
 
 export class RedisCaching extends CachingBase implements ICaching {
@@ -56,6 +57,18 @@ export class RedisCaching extends CachingBase implements ICaching {
         await this.checkConnection().then(() => this._client.flushAll());
     }
 
+    public async keys(): Promise<string[]> {
+        await this.checkConnection();
+
+        return this._client.keys("*");
+    }
+
+    public async stats(): Promise<{ keys: number; size: number }>;
+    public async stats(key: string): Promise<ItemStat | null>;
+    public async stats(key?: string): Promise<{ keys: number; size: number } | ItemStat | null> {
+        return Promise.resolve({ keys: 0, size: 0 });
+    }
+
     private async checkConnection(): Promise<void> {
         if (this._isConnected) {
             return;
@@ -63,7 +76,7 @@ export class RedisCaching extends CachingBase implements ICaching {
 
         const isConnected = await this._client
             .ping()
-            .then((ping) => ping === "PONG")
+            .then((ping: any) => ping === "PONG")
             .catch(() => false);
         if (!isConnected) {
             await this._client.connect();

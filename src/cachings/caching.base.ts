@@ -14,6 +14,9 @@ export abstract class CachingBase implements ICaching {
     ): Promise<boolean>;
     public abstract has(key: string): Promise<boolean>;
     public abstract delete(key: string): Promise<boolean>;
+    public abstract keys(): Promise<string[]>;
+    public abstract stats(): Promise<{ keys: number; size: number }>;
+    public abstract stats(key: string): Promise<{ value: string; storedAt: number; expiresAt: number | null } | null>;
     public abstract clear(): Promise<void>;
 
     public async wrap<T = object>(
@@ -46,6 +49,10 @@ export abstract class CachingBase implements ICaching {
         }
 
         return output;
+    }
+
+    public cleanup(): Promise<void> {
+        return Promise.resolve();
     }
 
     protected stringify<T = object>(value: T, transform?: (value: T) => string): string {
